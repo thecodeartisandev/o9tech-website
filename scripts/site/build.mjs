@@ -52,7 +52,7 @@ for (const [name, markup] of Object.entries(badges)) {
 
 // Sitemap, robots, redirects
 const today = new Date().toISOString().slice(0, 10);
-const urls = ['', 'hue-pour', 'privacy/hue-pour', 'pigeon-post', 'privacy/pigeon-post', 'morning-wave/', 'morning-wave/privacy', 'morning-wave/terms', 'morning-wave/delete-account', 'bondtale/privacy-policy', 'bondtale/terms-conditions', ...[...services, ...projects].map((x) => x.page.replace(/\.html$/, ''))];
+const urls = ['', 'hue-pour', 'privacy/hue-pour', 'pigeon-post', 'privacy/pigeon-post', 'morning-wave/', 'morning-wave/privacy', 'morning-wave/terms', 'morning-wave/delete-account', 'bondtale/', 'bondtale/privacy-policy', 'bondtale/terms-conditions', ...[...services, ...projects].map((x) => x.page.replace(/\.html$/, ''))];
 // lastmod is the day a page's content last changed, not the build date. lastmod.json keeps a
 // hash of each page (without the cache-busting ?v= tags, which change with any style edit).
 const lastmodFile = join(here, 'lastmod.json');
@@ -84,6 +84,7 @@ ${services.map((x) => `- [${x.title}](${link(x.page)}): ${x.lead}`).join('\n')}
 
 - [Hue Pour](${site.url}/hue-pour): ${huePour.line}
 - [Pigeon Post](${site.url}/pigeon-post): ${pigeonPost.line}
+- [Bondtale](${site.url}/bondtale/): Interactive romance for iPhone. Chat with painted characters who remember you and shape the story with every message.
 - [Morning Wave](${site.url}/morning-wave/): A daily check-in for elderly parents. They tap one button each morning, and the family is alerted if it doesn't come. No location tracking.
 
 ## Case studies
