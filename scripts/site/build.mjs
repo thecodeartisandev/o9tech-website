@@ -52,7 +52,7 @@ for (const [name, markup] of Object.entries(badges)) {
 
 // Sitemap, robots, redirects
 const today = new Date().toISOString().slice(0, 10);
-const urls = ['', 'hue-pour', 'privacy/hue-pour', 'pigeon-post', 'privacy/pigeon-post', 'morning-wave/', 'morning-wave/privacy', 'morning-wave/terms', 'morning-wave/delete-account', ...[...services, ...projects].map((x) => x.page.replace(/\.html$/, ''))];
+const urls = ['', 'hue-pour', 'privacy/hue-pour', 'pigeon-post', 'privacy/pigeon-post', 'morning-wave/', 'morning-wave/privacy', 'morning-wave/terms', 'morning-wave/delete-account', 'bondtale/privacy-policy', 'bondtale/terms-conditions', ...[...services, ...projects].map((x) => x.page.replace(/\.html$/, ''))];
 // lastmod is the day a page's content last changed, not the build date. lastmod.json keeps a
 // hash of each page (without the cache-busting ?v= tags, which change with any style edit).
 const lastmodFile = join(here, 'lastmod.json');
