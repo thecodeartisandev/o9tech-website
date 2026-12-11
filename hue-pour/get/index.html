@@ -19,14 +19,26 @@
 <meta name="apple-itunes-app" content="app-id=6820972811">
 <link rel="icon" href="icon.png">
 <script>
-  // The link the game shares. Phones go straight to their own store;
-  // everything else sees the page below with both stores. When the game
-  // is installed, the phone opens it before this page loads (Universal
-  // Link on iOS, App Link on Android).
+  // The link the game shares, and the link for social bios and posts.
+  // Phones go straight to their own store; everything else sees the page
+  // below with both stores. When the game is installed, the phone opens it
+  // before this page loads (Universal Link on iOS, App Link on Android).
+  //
+  // Where an Android install came from, for Google Play's install referrer:
+  //   no ?src            the game's share button (hue_pour_share, share)
+  //   ?src=tiktok        a social link (tiktok, social), known values only
+  // Anything else in ?src is ignored and counts as the share button.
   (function () {
     var appStore = 'https://apps.apple.com/app/id6820972811';
+    var sources = ['tiktok', 'instagram', 'youtube', 'x', 'whatsapp', 'website'];
+    var found = /[?&]src=([^&#]*)/.exec(location.search);
+    var src = '';
+    try { src = found ? decodeURIComponent(found[1]).toLowerCase() : ''; } catch (e) {}
+    var referrer = sources.indexOf(src) !== -1
+      ? 'utm_source=' + src + '&utm_medium=social'
+      : 'utm_source=hue_pour_share&utm_medium=share';
     var play = 'https://play.google.com/store/apps/details?id=com.jst.hue_pour' +
-      '&referrer=utm_source%3Dhue_pour_share%26utm_medium%3Dshare';
+      '&referrer=' + encodeURIComponent(referrer);
     var ua = navigator.userAgent || '';
     // iPadOS reports a Mac user agent, so a Mac with touch is an iPad.
     var ios = /iPhone|iPad|iPod/.test(ua) ||
@@ -34,6 +46,11 @@
     var android = /Android/.test(ua);
     if (ios) location.replace(appStore);
     else if (android) location.replace(play);
+    // The Google Play button on the desktop page carries the same referrer.
+    document.addEventListener('DOMContentLoaded', function () {
+      var button = document.querySelector('a[href*="play.google.com"]');
+      if (button) button.href = play;
+    });
   })();
 </script>
 <style>
