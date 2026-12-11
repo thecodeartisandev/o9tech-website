@@ -97,7 +97,7 @@ export function huePrivacyPage() {
   const title = src.match(/<title>([^<]+)<\/title>/)[1];
   return `${head({
     title,
-    description: 'How Hue Pour handles your data: no account, progress stays on your phone, and only Google AdMob collects data to show ads.',
+    description: 'How Hue Pour handles your data: no account, progress stays on your phone, anonymous game statistics, and the ad and measurement partners we use.',
     path: 'privacy/hue-pour',
     image: huePour.feature,
   })}
