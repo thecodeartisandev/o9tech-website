@@ -27,16 +27,25 @@
   // Where an Android install came from, for Google Play's install referrer:
   //   no ?src            the game's share button (hue_pour_share, share)
   //   ?src=tiktok        a social link (tiktok, social), known values only
+  //   ?src=daily_share   the Daily share in game 1.2.2 and later (daily_share, share)
+  // iPhone: the same names go to App Store Connect as the campaign (ct).
   // Anything else in ?src is ignored and counts as the share button.
   (function () {
-    var appStore = 'https://apps.apple.com/app/id6820972811';
-    var sources = ['tiktok', 'instagram', 'youtube', 'x', 'whatsapp', 'website'];
+    var appStore = 'https://apps.apple.com/app/apple-store/id6820972811';
+    var sources = ['tiktok', 'instagram', 'youtube', 'x', 'whatsapp', 'website', 'daily_share'];
     var found = /[?&]src=([^&#]*)/.exec(location.search);
     var src = '';
     try { src = found ? decodeURIComponent(found[1]).toLowerCase() : ''; } catch (e) {}
-    var referrer = sources.indexOf(src) !== -1
-      ? 'utm_source=' + src + '&utm_medium=social'
+    var known = sources.indexOf(src) !== -1;
+    // The game's own Daily share is a share, every other tag is a social link.
+    var medium = src === 'daily_share' ? 'share' : 'social';
+    var referrer = known
+      ? 'utm_source=' + src + '&utm_medium=' + medium
       : 'utm_source=hue_pour_share&utm_medium=share';
+    // App Store campaign link: App Store Connect shows the ct name under
+    // Analytics, Campaigns (after 5 downloads). The same names as Android.
+    var campaign = known ? src : 'hue_pour_share';
+    var apple = appStore + '?pt=128746193&ct=' + encodeURIComponent(campaign) + '&mt=8';
     var play = 'https://play.google.com/store/apps/details?id=com.jst.hue_pour' +
       '&referrer=' + encodeURIComponent(referrer);
     var ua = navigator.userAgent || '';
@@ -44,12 +53,14 @@
     var ios = /iPhone|iPad|iPod/.test(ua) ||
       (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
     var android = /Android/.test(ua);
-    if (ios) location.replace(appStore);
+    if (ios) location.replace(apple);
     else if (android) location.replace(play);
     // The Google Play button on the desktop page carries the same referrer.
     document.addEventListener('DOMContentLoaded', function () {
       var button = document.querySelector('a[href*="play.google.com"]');
       if (button) button.href = play;
+      var store = document.querySelector('a[href*="apps.apple.com"]');
+      if (store) store.href = apple;
     });
   })();
 </script>
