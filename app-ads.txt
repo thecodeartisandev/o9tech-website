@@ -162,6 +162,10 @@ xandr.com, 17779, RESELLER
 xandr.com, 7353, RESELLER
 zetaglobal.net, 525, RESELLER
 zmaticoo.com, 5135195, RESELLER
+monetrix.ai, 10761, RESELLER
+undertone.com, 4325, RESELLER
+playdigo.com, 1965, RESELLER
+start.io, 131192070, RESELLER
 # Yandex Advertising Network (Hue Pour)
 yango-ads.com, 336719623, DIRECT
 yandex.com, 336719623, DIRECT
