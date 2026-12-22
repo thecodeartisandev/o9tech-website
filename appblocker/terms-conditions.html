@@ -4,23 +4,26 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Terms & Conditions — AppBlocker</title>
-  <link
-    href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Sans:wght@300;400;500;600&display=swap"
-    rel="stylesheet" />
+  <title>Subscriptions and Refund Policy | Volgrit</title>
+  <meta name="description" content="How Volgrit Premium subscriptions, free trials and refunds work. All purchases go through the Apple App Store.">
+  <link rel="canonical" href="https://o9tech.com/appblocker/terms-conditions">
+  <meta name="theme-color" content="#130D20">
+  <link rel="icon" type="image/webp" href="appicon.webp">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <style>
+    @font-face { font-family: 'Plus Jakarta Sans'; font-weight: 400 800; font-display: swap; src: url(/assets/o9/fonts/plus-jakarta-sans-latin.woff2) format('woff2'); }
     :root {
-      --bg: #080c14;
-      --surface: #0f1520;
-      --border: rgba(255, 255, 255, 0.07);
-      --accent: #4f8eff;
-      --accent-glow: rgba(79, 142, 255, 0.15);
-      --amber: #f5a623;
-      --amber-glow: rgba(245, 166, 35, 0.12);
-      --text: #e8edf5;
-      --muted: #7a8599;
-      --heading-font: 'DM Serif Display', serif;
-      --body-font: 'DM Sans', sans-serif;
+      --bg: #130D20;
+      --surface: #1F1733;
+      --border: #3D3160;
+      --accent: #B8A1FF;
+      --accent-glow: #2D2347;
+      --amber: #B8A1FF;
+      --amber-glow: #2D2347;
+      --text: #ffffff;
+      --muted: #BDB3D4;
+      --heading-font: 'Plus Jakarta Sans', system-ui, sans-serif;
+      --body-font: 'Plus Jakarta Sans', system-ui, sans-serif;
     }
 
     *,
@@ -37,7 +40,7 @@
       font-family: var(--body-font);
       font-size: 16px;
       line-height: 1.8;
-      font-weight: 300;
+      font-weight: 400;
     }
 
     header {
@@ -47,13 +50,6 @@
       overflow: hidden;
     }
 
-    header::before {
-      content: '';
-      position: absolute;
-      inset: 0;
-      background: radial-gradient(ellipse 60% 50% at 50% 0%, rgba(245, 166, 35, 0.12) 0%, transparent 70%);
-      pointer-events: none;
-    }
 
     .logo-mark {
       display: inline-flex;
@@ -65,15 +61,13 @@
     .logo-icon {
       width: 40px;
       height: 40px;
-      background: linear-gradient(135deg, #4f8eff, #1a4fd6);
       border-radius: 10px;
-      display: grid;
-      place-items: center;
-      font-size: 20px;
+      display: block;
     }
 
     .logo-name {
       font-family: var(--heading-font);
+      font-weight: 700;
       font-size: 22px;
       color: var(--text);
     }
@@ -81,13 +75,9 @@
     header h1 {
       font-family: var(--heading-font);
       font-size: clamp(36px, 6vw, 56px);
-      font-weight: 400;
+      font-weight: 800;
       line-height: 1.15;
       margin-bottom: 16px;
-      background: linear-gradient(135deg, #fff 40%, #ffc96b);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
     }
 
     .meta {
@@ -111,7 +101,7 @@
       padding: 0 24px 80px;
     }
 
-    /* ── Key facts strip ── */
+    /* Key facts strip */
     .key-facts {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
@@ -125,11 +115,6 @@
       border-radius: 14px;
       padding: 20px;
       text-align: center;
-    }
-
-    .fact-card .fact-icon {
-      font-size: 28px;
-      margin-bottom: 8px;
     }
 
     .fact-card .fact-title {
@@ -146,7 +131,7 @@
       color: var(--text);
     }
 
-    /* ── TOC ── */
+    /* TOC */
     .toc {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -158,7 +143,7 @@
     .toc h2 {
       font-family: var(--heading-font);
       font-size: 18px;
-      font-weight: 400;
+      font-weight: 700;
       margin-bottom: 16px;
       color: var(--amber);
     }
@@ -196,7 +181,7 @@
       color: var(--text);
     }
 
-    /* ── Sections ── */
+    /* Sections */
     section {
       margin-bottom: 52px;
       scroll-margin-top: 24px;
@@ -205,7 +190,7 @@
     section h2 {
       font-family: var(--heading-font);
       font-size: 26px;
-      font-weight: 400;
+      font-weight: 700;
       margin-bottom: 20px;
       padding-bottom: 14px;
       border-bottom: 1px solid var(--border);
@@ -220,13 +205,13 @@
       font-family: var(--body-font);
       font-weight: 500;
       background: var(--amber-glow);
-      border: 1px solid rgba(245, 166, 35, 0.25);
+      border: 1px solid #3D3160;
       border-radius: 6px;
       padding: 2px 8px;
     }
 
     section p {
-      color: #b0bac9;
+      color: #D3CBE4;
       margin-bottom: 14px;
     }
 
@@ -234,21 +219,21 @@
       margin-bottom: 0;
     }
 
-    /* ── Highlight boxes ── */
+    /* Highlight boxes */
     .highlight {
       background: var(--accent-glow);
-      border: 1px solid rgba(79, 142, 255, 0.2);
+      border: 1px solid #3D3160;
       border-left: 3px solid var(--accent);
       border-radius: 10px;
       padding: 18px 20px;
       margin: 20px 0;
       font-size: 15px;
-      color: #c8d8f0;
+      color: #E9E3F7;
     }
 
     .highlight-warn {
       background: var(--amber-glow);
-      border: 1px solid rgba(245, 166, 35, 0.2);
+      border: 1px solid #3D3160;
       border-left: 3px solid var(--amber);
       border-radius: 10px;
       padding: 18px 20px;
@@ -257,7 +242,7 @@
       color: #e8d5b0;
     }
 
-    /* ── Steps ── */
+    /* Steps */
     .steps {
       margin: 24px 0;
     }
@@ -278,7 +263,7 @@
       width: 32px;
       height: 32px;
       background: var(--amber-glow);
-      border: 1px solid rgba(245, 166, 35, 0.3);
+      border: 1px solid #3D3160;
       border-radius: 50%;
       display: grid;
       place-items: center;
@@ -304,7 +289,7 @@
       color: var(--muted);
     }
 
-    /* ── Eligibility table ── */
+    /* Eligibility table */
     .data-table {
       width: 100%;
       border-collapse: collapse;
@@ -315,7 +300,7 @@
     .data-table th {
       text-align: left;
       padding: 10px 14px;
-      background: rgba(245, 166, 35, 0.08);
+      background: #3D3160;
       color: var(--amber);
       font-weight: 500;
       font-size: 12px;
@@ -327,7 +312,7 @@
     .data-table td {
       padding: 12px 14px;
       border-bottom: 1px solid var(--border);
-      color: #b0bac9;
+      color: #D3CBE4;
       vertical-align: top;
     }
 
@@ -348,7 +333,7 @@
       color: #e05c5c;
     }
 
-    /* ── Contact ── */
+    /* Contact */
     .contact-card {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -381,7 +366,7 @@
 
     @media (max-width: 600px) {
       .key-facts {
-        grid-template-columns: 1fr 1fr;
+        grid-template-columns: 1fr;
       }
     }
   </style>
@@ -391,14 +376,14 @@
 
   <header>
     <div class="logo-mark">
-      <div class="logo-icon">🛡</div>
-      <span class="logo-name">AppBlocker</span>
+      <img class="logo-icon" src="appicon.webp" width="40" height="40" alt="">
+      <span class="logo-name">Volgrit</span>
     </div>
     <h1>Refund Policy</h1>
     <p class="meta">
       <span>By o9tech</span>
       <span>Effective: April 30, 2026</span>
-      <span>Last Updated: April 30, 2026</span>
+      <span>Last Updated: December 22, 2026</span>
     </p>
   </header>
 
@@ -406,17 +391,14 @@
 
     <div class="key-facts">
       <div class="fact-card">
-        <div class="fact-icon">📅</div>
         <div class="fact-title">Refund Window</div>
         <div class="fact-value">Via Apple</div>
       </div>
       <div class="fact-card">
-        <div class="fact-icon">🔄</div>
         <div class="fact-title">Free Trial</div>
         <div class="fact-value">Cancel Anytime</div>
       </div>
       <div class="fact-card">
-        <div class="fact-icon">⚡</div>
         <div class="fact-title">Response Time</div>
         <div class="fact-value">48 Hours</div>
       </div>
@@ -437,13 +419,13 @@
     </div>
 
     <div class="highlight-warn">
-      Important: All AppBlocker purchases are processed exclusively through the Apple App Store. o9tech does not
-      directly process payments or issue refunds — all refund requests must go through Apple.
+      Important: All Volgrit purchases are processed exclusively through the Apple App Store. o9tech does not
+      directly process payments or issue refunds: all refund requests must go through Apple.
     </div>
 
     <section id="s1">
       <h2><span class="section-num">01</span> How Subscriptions Work</h2>
-      <p>AppBlocker offers auto-renewing subscriptions (monthly and annual) managed entirely through the Apple App Store
+      <p>Volgrit offers auto-renewing subscriptions (monthly and annual) managed entirely through the Apple App Store
         and RevenueCat. By subscribing, you agree to the following:</p>
       <table class="data-table">
         <thead>
@@ -473,12 +455,12 @@
 
     <section id="s2">
       <h2><span class="section-num">02</span> Free Trials</h2>
-      <p>AppBlocker may offer free trial periods for new subscribers. During a free trial:</p>
+      <p>Volgrit may offer free trial periods for new subscribers. During a free trial:</p>
       <p>You will not be charged until the trial period ends. If you cancel before the trial ends, you will not be
         charged at all. If you do not cancel before the trial ends, your subscription will automatically begin and your
         Apple ID will be charged the applicable subscription price.</p>
       <div class="highlight-warn">
-        Free trials are available to new subscribers only. If you have previously subscribed to AppBlocker Premium, you
+        Free trials are available to new subscribers only. If you have previously subscribed to Volgrit Premium, you
         may not be eligible for a free trial.
       </div>
     </section>
@@ -533,13 +515,13 @@
           <div class="step-num">1</div>
           <div class="step-body">
             <strong>Go to reportaproblem.apple.com</strong>
-            <p>Sign in with the Apple ID used to purchase AppBlocker.</p>
+            <p>Sign in with the Apple ID used to purchase Volgrit.</p>
           </div>
         </div>
         <div class="step">
           <div class="step-num">2</div>
           <div class="step-body">
-            <strong>Find your AppBlocker purchase</strong>
+            <strong>Find your Volgrit purchase</strong>
             <p>Locate the subscription or in-app purchase you want refunded.</p>
           </div>
         </div>
@@ -567,25 +549,24 @@
       <p>Apple handles all payment processing and refund decisions independently. o9tech has no ability to access your
         payment details, initiate refunds on Apple's behalf, or guarantee refund approval.</p>
       <p>For more information on Apple's refund policies visit: <a href="https://support.apple.com/en-us/118223"
-          style="color:#4f8eff">support.apple.com/en-us/118223</a></p>
+          style="color:#B8A1FF">support.apple.com/en-us/118223</a></p>
       <div class="highlight">
         If Apple approves a refund, the amount will be returned to your original payment method. Timing depends on your
-        bank or card issuer and typically takes 5–10 business days.
+        bank or card issuer and typically takes 5 to 10 business days.
       </div>
     </section>
 
     <section id="s6">
       <h2><span class="section-num">06</span> What Happens After a Refund</h2>
       <p>If a refund is granted by Apple:</p>
-      <p>Your AppBlocker Premium access will be revoked and your account will revert to the free/guest tier. Any Premium
-        features — including advanced blocking schedules and sync — will no longer be accessible. Your blocking data and
-        settings remain on your device but will not be synced across devices.</p>
+      <p>Your Volgrit Premium access ends and the app goes back to the free plan. Premium features, such as Hardcore and rules at a
+        place, stop working. Your rules and settings stay on your device.</p>
       <p>You are welcome to re-subscribe at any time after a refund.</p>
     </section>
 
     <section id="s7">
       <h2><span class="section-num">07</span> Exceptional Circumstances</h2>
-      <p>If you experienced a significant technical issue that prevented you from using AppBlocker Premium and Apple did
+      <p>If you experienced a significant technical issue that prevented you from using Volgrit Premium and Apple did
         not resolve your refund request, please contact us directly. While we cannot process refunds ourselves, we may
         be able to:</p>
       <p>Provide complimentary Premium access for a period to compensate for downtime, escalate documented technical
@@ -596,15 +577,15 @@
     <section id="s8">
       <h2><span class="section-num">08</span> Contact Us</h2>
       <p>If you have questions about your subscription, need help before requesting a refund, or experienced a technical
-        issue, please reach out to us first — we're happy to help:</p>
+        issue, please reach out to us first. We are happy to help:</p>
       <div class="contact-card">
-        <p><strong>o9tech — AppBlocker Support</strong></p>
+        <p><strong>o9tech, Volgrit support</strong></p>
         <p>Email: <a href="mailto:support@o9tech.com">support@o9tech.com</a></p>
         <p>Website: <a href="https://o9tech.com">o9tech.com</a></p>
         <p>Response Time: Within 48 hours on business days</p>
       </div>
       <p style="margin-top:20px">For urgent billing issues, always contact Apple directly via <a
-          href="https://reportaproblem.apple.com" style="color:#4f8eff">reportaproblem.apple.com</a> as they are the
+          href="https://reportaproblem.apple.com" style="color:#B8A1FF">reportaproblem.apple.com</a> as they are the
         fastest path to resolution.</p>
     </section>
 

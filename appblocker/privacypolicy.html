@@ -4,21 +4,24 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Privacy Policy — AppBlocker</title>
-  <link
-    href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Sans:wght@300;400;500;600&display=swap"
-    rel="stylesheet" />
+  <title>Privacy Policy | Volgrit</title>
+  <meta name="description" content="What Volgrit collects, which services receive it, why, and how to switch it off. The apps you block are never shared.">
+  <link rel="canonical" href="https://o9tech.com/appblocker/privacypolicy">
+  <meta name="theme-color" content="#130D20">
+  <link rel="icon" type="image/webp" href="appicon.webp">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <style>
+    @font-face { font-family: 'Plus Jakarta Sans'; font-weight: 400 800; font-display: swap; src: url(/assets/o9/fonts/plus-jakarta-sans-latin.woff2) format('woff2'); }
     :root {
-      --bg: #080c14;
-      --surface: #0f1520;
-      --border: rgba(255, 255, 255, 0.07);
-      --accent: #4f8eff;
-      --accent-glow: rgba(79, 142, 255, 0.15);
-      --text: #e8edf5;
-      --muted: #7a8599;
-      --heading-font: 'DM Serif Display', serif;
-      --body-font: 'DM Sans', sans-serif;
+      --bg: #130D20;
+      --surface: #1F1733;
+      --border: #3D3160;
+      --accent: #B8A1FF;
+      --accent-glow: #2D2347;
+      --text: #ffffff;
+      --muted: #BDB3D4;
+      --heading-font: 'Plus Jakarta Sans', system-ui, sans-serif;
+      --body-font: 'Plus Jakarta Sans', system-ui, sans-serif;
     }
 
     *,
@@ -35,10 +38,10 @@
       font-family: var(--body-font);
       font-size: 16px;
       line-height: 1.8;
-      font-weight: 300;
+      font-weight: 400;
     }
 
-    /* ── Hero ── */
+    /* Hero */
     header {
       position: relative;
       padding: 80px 24px 60px;
@@ -46,13 +49,6 @@
       overflow: hidden;
     }
 
-    header::before {
-      content: '';
-      position: absolute;
-      inset: 0;
-      background: radial-gradient(ellipse 60% 50% at 50% 0%, rgba(79, 142, 255, 0.18) 0%, transparent 70%);
-      pointer-events: none;
-    }
 
     .logo-mark {
       display: inline-flex;
@@ -64,15 +60,13 @@
     .logo-icon {
       width: 40px;
       height: 40px;
-      background: linear-gradient(135deg, #4f8eff, #1a4fd6);
       border-radius: 10px;
-      display: grid;
-      place-items: center;
-      font-size: 20px;
+      display: block;
     }
 
     .logo-name {
       font-family: var(--heading-font);
+      font-weight: 700;
       font-size: 22px;
       color: var(--text);
     }
@@ -80,13 +74,10 @@
     header h1 {
       font-family: var(--heading-font);
       font-size: clamp(36px, 6vw, 56px);
-      font-weight: 400;
+      font-weight: 800;
       line-height: 1.15;
       margin-bottom: 16px;
-      background: linear-gradient(135deg, #fff 40%, #7aabff);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
+      letter-spacing: -0.02em;
     }
 
     .meta {
@@ -104,14 +95,14 @@
       border-radius: 20px;
     }
 
-    /* ── Layout ── */
+    /* Layout */
     main {
       max-width: 760px;
       margin: 0 auto;
       padding: 0 24px 80px;
     }
 
-    /* ── TOC ── */
+    /* TOC */
     .toc {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -123,7 +114,7 @@
     .toc h2 {
       font-family: var(--heading-font);
       font-size: 18px;
-      font-weight: 400;
+      font-weight: 700;
       margin-bottom: 16px;
       color: var(--accent);
     }
@@ -161,7 +152,7 @@
       color: var(--text);
     }
 
-    /* ── Sections ── */
+    /* Sections */
     section {
       margin-bottom: 52px;
       scroll-margin-top: 24px;
@@ -170,7 +161,7 @@
     section h2 {
       font-family: var(--heading-font);
       font-size: 26px;
-      font-weight: 400;
+      font-weight: 700;
       margin-bottom: 20px;
       padding-bottom: 14px;
       border-bottom: 1px solid var(--border);
@@ -185,13 +176,13 @@
       font-family: var(--body-font);
       font-weight: 500;
       background: var(--accent-glow);
-      border: 1px solid rgba(79, 142, 255, 0.25);
+      border: 1px solid #3D3160;
       border-radius: 6px;
       padding: 2px 8px;
     }
 
     section p {
-      color: #b0bac9;
+      color: #D3CBE4;
       margin-bottom: 14px;
     }
 
@@ -199,7 +190,7 @@
       margin-bottom: 0;
     }
 
-    /* ── Data table ── */
+    /* Data table */
     .data-table {
       width: 100%;
       border-collapse: collapse;
@@ -210,7 +201,7 @@
     .data-table th {
       text-align: left;
       padding: 10px 14px;
-      background: rgba(79, 142, 255, 0.08);
+      background: #3D3160;
       color: var(--accent);
       font-weight: 500;
       font-size: 12px;
@@ -222,7 +213,7 @@
     .data-table td {
       padding: 12px 14px;
       border-bottom: 1px solid var(--border);
-      color: #b0bac9;
+      color: #D3CBE4;
       vertical-align: top;
     }
 
@@ -234,19 +225,19 @@
       background: rgba(255, 255, 255, 0.02);
     }
 
-    /* ── Highlight box ── */
+    /* Highlight box */
     .highlight {
       background: var(--accent-glow);
-      border: 1px solid rgba(79, 142, 255, 0.2);
+      border: 1px solid #3D3160;
       border-left: 3px solid var(--accent);
       border-radius: 10px;
       padding: 18px 20px;
       margin: 20px 0;
       font-size: 15px;
-      color: #c8d8f0;
+      color: #E9E3F7;
     }
 
-    /* ── Contact card ── */
+    /* Contact card */
     .contact-card {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -264,7 +255,12 @@
       text-decoration: underline;
     }
 
-    /* ── Footer ── */
+    section ul { margin: 0 0 14px 20px; color: #D3CBE4; }
+    section li { margin-bottom: 7px; }
+    section h3 { font-size: 18px; font-weight: 700; margin: 28px 0 8px; }
+    section a { color: var(--accent); }
+
+    /* Footer */
     footer {
       text-align: center;
       padding: 40px 24px;
@@ -279,14 +275,10 @@
     }
 
     @media (max-width: 600px) {
-      .data-table {
-        font-size: 13px;
-      }
-
-      .data-table th,
-      .data-table td {
-        padding: 10px 10px;
-      }
+      .data-table thead { display: none; }
+      .data-table tr { display: block; padding: 12px 0; border-bottom: 1px solid var(--border); }
+      .data-table td, .data-table tr:last-child td { display: block; padding: 2px 0; border: 0; }
+      .data-table td:first-child { font-weight: 700; font-size: 15px; }
     }
   </style>
 </head>
@@ -295,265 +287,275 @@
 
   <header>
     <div class="logo-mark">
-      <div class="logo-icon">🛡</div>
-      <span class="logo-name">AppBlocker</span>
+      <img class="logo-icon" src="appicon.webp" width="40" height="40" alt="">
+      <span class="logo-name">Volgrit</span>
     </div>
     <h1>Privacy Policy</h1>
     <p class="meta">
       <span>By o9tech</span>
-      <span>Effective: April 30, 2026</span>
-      <span>Last Updated: April 30, 2026</span>
+      <span>Last Updated: December 22, 2026</span>
     </p>
   </header>
 
   <main>
 
+    <div class="highlight">
+      <strong>In short.</strong> The apps you block, your screen time, your places and your camera video are never given to
+      an advertising or measurement service. We do count how people use Volgrit, fix crashes, and measure which of our own
+      ads bring people to it. For that we use the services named on this page. One switch in the app, "Share usage data",
+      turns that measurement off. We do not sell your personal data.
+    </div>
+
     <div class="toc">
-      <h2>Table of Contents</h2>
+      <h2>Contents</h2>
       <ol>
-        <li><a href="#s1">Information We Collect</a></li>
-        <li><a href="#s2">How We Use Your Information</a></li>
-        <li><a href="#s3">Screen Time & Device Data</a></li>
-        <li><a href="#s4">Third-Party Services</a></li>
-        <li><a href="#s5">Data Storage & Security</a></li>
-        <li><a href="#s6">Data Retention</a></li>
-        <li><a href="#s7">Your Rights</a></li>
-        <li><a href="#s8">Children's Privacy</a></li>
-        <li><a href="#s9">Changes to This Policy</a></li>
-        <li><a href="#s10">Contact Us</a></li>
+        <li><a href="#s1">What stays on your device</a></li>
+        <li><a href="#s2">Your account</a></li>
+        <li><a href="#s3">Usage data and crash reports</a></li>
+        <li><a href="#s4">Measuring our own ads</a></li>
+        <li><a href="#s5">Ads inside Volgrit</a></li>
+        <li><a href="#s6">Purchases</a></li>
+        <li><a href="#s7">All services at a glance</a></li>
+        <li><a href="#s8">Your choices</a></li>
+        <li><a href="#s9">Storage, security and deletion</a></li>
+        <li><a href="#s10">Your rights</a></li>
+        <li><a href="#s11">Children</a></li>
+        <li><a href="#s12">Changes and contact</a></li>
       </ol>
     </div>
 
-    <div class="highlight">
-      Your privacy matters to us. AppBlocker is designed to help you manage your screen time — not to monetize your
-      personal data. We do not sell your data to third parties, ever.
-    </div>
-
     <section id="s1">
-      <h2><span class="section-num">01</span> Information We Collect</h2>
-      <p>When you use AppBlocker, we may collect the following categories of information depending on how you choose to
-        use the app:</p>
-      <table class="data-table">
-        <thead>
-          <tr>
-            <th>Category</th>
-            <th>Examples</th>
-            <th>Required?</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td>Account Information</td>
-            <td>Email address, name, Apple/Google user ID</td>
-            <td>Only if you sign in</td>
-          </tr>
-          <tr>
-            <td>Usage Data</td>
-            <td>App open counts, feature interactions, onboarding step progress</td>
-            <td>Yes</td>
-          </tr>
-          <tr>
-            <td>Screen Time Data</td>
-            <td>Estimated daily screen time, app blocking schedules you create</td>
-            <td>Yes (stored locally)</td>
-          </tr>
-          <tr>
-            <td>Purchase Information</td>
-            <td>Subscription status, purchase history via RevenueCat</td>
-            <td>If you subscribe</td>
-          </tr>
-          <tr>
-            <td>Device Information</td>
-            <td>iOS version, device model, app version</td>
-            <td>Yes</td>
-          </tr>
-          <tr>
-            <td>Crash & Diagnostic Data</td>
-            <td>Crash logs, error reports</td>
-            <td>Yes</td>
-          </tr>
-        </tbody>
-      </table>
-      <p>If you use the app as a guest, no account information is collected and your data stays entirely on your device.
-      </p>
+      <h2><span class="section-num">01</span> What stays on your device</h2>
+      <p>Volgrit uses Apple's <strong>Screen Time system (Family Controls)</strong> to block apps. Apple hides from us
+        which apps, categories and websites you pick. We only get a coded token that means nothing outside your
+        device.</p>
+      <p>The following is kept on your device and is not sent to us or to any other company:</p>
+      <ul>
+        <li>which apps and websites you block, and the names of your rules,</li>
+        <li>your Stats: Apple's system draws them in a closed part of the app that cannot send anything out,</li>
+        <li>the places you choose for rules. To find a place by name, your search goes to Apple Maps,</li>
+        <li>the camera picture while your push-ups or squats are counted. It is looked at on the device and never
+          saved,</li>
+        <li>the photo and message you choose for the block screen, your unlock code and your partner's code.</li>
+      </ul>
+      <p>Reminders and notices are made by your device itself. No server is involved.</p>
     </section>
 
     <section id="s2">
-      <h2><span class="section-num">02</span> How We Use Your Information</h2>
-      <p>We use the information we collect solely to operate and improve AppBlocker:</p>
-      <table class="data-table">
-        <thead>
-          <tr>
-            <th>Purpose</th>
-            <th>Data Used</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td>Provide and personalise the app experience</td>
-            <td>Account info, usage data, screen time data</td>
-          </tr>
-          <tr>
-            <td>Sync your data across devices</td>
-            <td>Account info, blocking schedules</td>
-          </tr>
-          <tr>
-            <td>Process subscriptions and restore purchases</td>
-            <td>Purchase information via RevenueCat</td>
-          </tr>
-          <tr>
-            <td>Send notifications you request</td>
-            <td>Device push token</td>
-          </tr>
-          <tr>
-            <td>Fix bugs and improve performance</td>
-            <td>Crash & diagnostic data</td>
-          </tr>
-          <tr>
-            <td>Comply with legal obligations</td>
-            <td>As required by applicable law</td>
-          </tr>
-        </tbody>
-      </table>
-      <p>We do <strong>not</strong> use your data for advertising, profiling, or sale to third parties.</p>
+      <h2><span class="section-num">02</span> Your account</h2>
+      <p>An account is optional. If you make one, we store your email address, your user ID and, with email sign-in, your
+        password in a protected form that we cannot read. If you sign in with Google, Google also passes on the name and
+        picture of your Google account. With <strong>Sign in with Apple</strong> you can hide your email. Then we only get
+        Apple's relay address. Accounts are kept by our provider <strong>Supabase</strong>.</p>
+      <p>Your rules are not copied to the account. They stay on your device.</p>
+      <p>When the app starts, it also asks our server which version is the oldest one that still works. That request holds
+        nothing about you, but the server sees your IP address, as with any internet request.</p>
     </section>
 
     <section id="s3">
-      <h2><span class="section-num">03</span> Screen Time & Device Data</h2>
-      <p>AppBlocker uses Apple's <strong>Screen Time / Family Controls framework</strong> to help you block apps and set
-        usage limits. This requires the Screen Time permission on your device.</p>
-      <p>Screen Time data (which apps you block, time ranges, schedules) is processed <strong>locally on your
-          device</strong> using Apple's ScreenTime API. This data is <strong>never transmitted to our servers</strong>.
-        We do not have access to which specific apps you block.</p>
-      <p>Your estimated screen time guess entered during onboarding is stored locally and optionally synced to your
-        account solely to personalise your experience.</p>
+      <h2><span class="section-num">03</span> Usage data and crash reports</h2>
+      <p>We want to know where people get stuck and what crashes. This is on until you switch it off with
+        <strong>You &gt; Privacy &gt; Share usage data</strong>.</p>
+
+      <h3>PostHog</h3>
+      <p>PostHog stores our usage data in the European Union. It gets:</p>
+      <ul>
+        <li>which screens you open and which buttons you use,</li>
+        <li>the steps of the setup, with the goal you pick and your own guess of your daily screen time,</li>
+        <li>what kind of rule or session you make, how long it runs, and <strong>how many</strong> apps, categories or
+          websites it holds. Never which ones,</li>
+        <li>which exercise you did, how many reps, and the minutes you earned,</li>
+        <li>what happens on the Premium page: the plan, the price and whether a purchase worked,</li>
+        <li>crash reports,</li>
+        <li>app version, device model, iOS version, language and an ID we create. When you are signed in, this is your user
+          ID. Never your email or your name.</li>
+      </ul>
+      <p>PostHog sees your IP address and can work out a rough location from it, such as your country and city.</p>
+
+      <h3>Google Analytics for Firebase</h3>
+      <p>From version 1.3.0. It gets a shorter list: the steps of the setup, that you signed up or signed in, that you made a
+        first rule (not what is in it), what happens on the Premium page, purchases with their price, and where the install
+        came from. Google adds visits, device type, iOS version, language, app version, a rough location from your IP
+        address, an ID of the install and, only if you allowed tracking, your advertising identifier. We told Google not to
+        use this data to pick ads for you.</p>
+
+      <h3>Firebase Crashlytics</h3>
+      <p>From version 1.3.0. If Volgrit crashes, Google gets a report with the place in our code, the app version, device
+        model, iOS version and an ID of the install.</p>
     </section>
 
     <section id="s4">
-      <h2><span class="section-num">04</span> Third-Party Services</h2>
-      <p>AppBlocker integrates with the following third-party services, each with their own privacy practices:</p>
+      <h2><span class="section-num">04</span> Measuring our own ads</h2>
+      <p>We advertise Volgrit. To know which ads work, we measure which ad brought an install, and whether that person
+        finished the setup or bought Premium. This started with version 1.3.0.</p>
+
+      <h3>Apple Ads</h3>
+      <p>After you install Volgrit, the app asks Apple whether you came from one of our Apple Ads. Apple answers yes or no
+        and, if yes, gives the numbers of the campaign, the ad and the keyword and the country. This needs no tracking
+        permission and uses no advertising identifier. We store the answer with the usage data in PostHog and Firebase.
+        RevenueCat and AppsFlyer ask Apple the same question for their reports.</p>
+
+      <h3>AppsFlyer</h3>
+      <p>AppsFlyer tells us which ad network brought an install. It gets your IP address, device type, iOS version, language,
+        app version, an ID that Apple gives our apps on your device, the ID we create for usage data, when the app was
+        installed and opened, and a few moments: setup finished, account made, first rule made (not what is in it), Premium
+        page opened, purchase started, trial started, and a purchase with its price. It gets your advertising identifier
+        only if you allowed tracking. AppsFlyer passes the result to the ad network that showed the ad. Apple can also send
+        AppsFlyer its own anonymous install reports, which do not say who you are.</p>
+
+      <h3>TikTok</h3>
+      <p>The TikTok SDK starts <strong>only if you tap Allow</strong> when iOS asks about tracking. Then TikTok gets the same
+        few moments as AppsFlyer, your advertising identifier, IP address, device type, iOS version, language and app
+        version. TikTok uses this to measure our ads and to show them to people who may like Volgrit.</p>
+
+      <div class="highlight">
+        <strong>Never sent to AppsFlyer, TikTok or Google:</strong> the names or the number of the apps you block, your
+        screen time or your guess of it, the length of your sessions, your places, your exercise, health data, your email
+        and your name.
+      </div>
+    </section>
+
+    <section id="s5">
+      <h2><span class="section-num">05</span> Ads inside Volgrit</h2>
+      <p>On the free plan you can choose to watch a short video ad, for example to earn 5 minutes. Premium has no ads. The
+        videos come from <strong>Google AdMob</strong>. To show and count an ad and to stop fraud, Google gets your IP
+        address, device type, iOS version, language, how you use the ad, and your advertising identifier only if you allowed
+        tracking. Google's ad software does not start for Premium users, and never before Google's consent step says that
+        ads may be requested.</p>
+    </section>
+
+    <section id="s6">
+      <h2><span class="section-num">06</span> Purchases</h2>
+      <p>Apple handles every payment. We never see your card. <strong>RevenueCat</strong> checks your subscription for us. It
+        gets the App Store purchase record, an app user ID (your user ID when you are signed in), the PostHog ID, Apple's
+        answer about our ads and, when those services run, the AppsFlyer ID, the Firebase ID and device identifiers. This is
+        how we know which ads lead to subscriptions.</p>
+    </section>
+
+    <section id="s7">
+      <h2><span class="section-num">07</span> All services at a glance</h2>
       <table class="data-table">
         <thead>
           <tr>
             <th>Service</th>
-            <th>Purpose</th>
-            <th>Privacy Policy</th>
+            <th>Why</th>
+            <th>When it runs</th>
           </tr>
         </thead>
         <tbody>
           <tr>
-            <td>Supabase</td>
-            <td>Authentication & cloud database</td>
-            <td><a href="https://supabase.com/privacy" style="color:#4f8eff">supabase.com/privacy</a></td>
+            <td><a href="https://supabase.com/privacy">Supabase</a></td>
+            <td>Accounts</td>
+            <td>When you make an account</td>
           </tr>
           <tr>
-            <td>RevenueCat</td>
-            <td>In-app purchase & subscription management</td>
-            <td><a href="https://www.revenuecat.com/privacy" style="color:#4f8eff">revenuecat.com/privacy</a></td>
+            <td><a href="https://policies.google.com/privacy">Google Sign-In</a>, <a href="https://www.apple.com/legal/privacy/">Sign in with Apple</a></td>
+            <td>Sign in without a password</td>
+            <td>When you choose it</td>
           </tr>
           <tr>
-            <td>Google Sign-In</td>
-            <td>Optional OAuth authentication</td>
-            <td><a href="https://policies.google.com/privacy" style="color:#4f8eff">policies.google.com/privacy</a></td>
+            <td><a href="https://www.revenuecat.com/privacy">RevenueCat</a></td>
+            <td>Subscriptions</td>
+            <td>Always</td>
           </tr>
           <tr>
-            <td>Sign in with Apple</td>
-            <td>Optional OAuth authentication</td>
-            <td><a href="https://www.apple.com/legal/privacy" style="color:#4f8eff">apple.com/legal/privacy</a></td>
+            <td><a href="https://posthog.com/privacy">PostHog</a></td>
+            <td>Usage data, crash reports</td>
+            <td>While Share usage data is on</td>
+          </tr>
+          <tr>
+            <td><a href="https://firebase.google.com/support/privacy">Firebase Crashlytics</a> (Google)</td>
+            <td>Crash reports</td>
+            <td>While Share usage data is on</td>
+          </tr>
+          <tr>
+            <td><a href="https://firebase.google.com/support/privacy">Google Analytics for Firebase</a></td>
+            <td>Usage data</td>
+            <td>While Share usage data is on, in Europe also only with your consent</td>
+          </tr>
+          <tr>
+            <td><a href="https://www.apple.com/legal/privacy/">Apple Ads attribution</a></td>
+            <td>Which Apple ad brought you</td>
+            <td>While Share usage data is on</td>
+          </tr>
+          <tr>
+            <td><a href="https://www.appsflyer.com/legal/services-privacy-policy/">AppsFlyer</a></td>
+            <td>Which ad network brought you</td>
+            <td>While Share usage data is on, in Europe also only with your consent</td>
+          </tr>
+          <tr>
+            <td><a href="https://ads.tiktok.com/i18n/official/policy/privacy">TikTok</a></td>
+            <td>Measuring our TikTok ads</td>
+            <td>Only if you allow tracking and Share usage data is on, in Europe also only with your consent</td>
+          </tr>
+          <tr>
+            <td><a href="https://policies.google.com/technologies/partner-sites">Google AdMob</a></td>
+            <td>Reward videos</td>
+            <td>Free plan only, after Google's consent step</td>
           </tr>
         </tbody>
       </table>
-      <p>These services may collect information as described in their own privacy policies. We recommend reviewing them.
-        We do not control these third parties and are not responsible for their data practices.</p>
-    </section>
-
-    <section id="s5">
-      <h2><span class="section-num">05</span> Data Storage & Security</h2>
-      <p>Your account data is stored securely on Supabase infrastructure, which uses industry-standard encryption in
-        transit (TLS) and at rest (AES-256). Blocking schedules and screen time data are stored locally on your device
-        and protected by iOS's built-in sandboxing.</p>
-      <p>We implement reasonable technical and organisational measures to protect your data. However, no method of
-        electronic transmission or storage is 100% secure, and we cannot guarantee absolute security.</p>
-      <p>If you use <strong>Sign in with Apple</strong> with the Hide My Email option, Apple provides a private relay
-        address. We store and use that relay address as your email — we never receive or store your real Apple ID email
-        in that case.</p>
-    </section>
-
-    <section id="s6">
-      <h2><span class="section-num">06</span> Data Retention</h2>
-      <p>We retain your account data for as long as your account is active. If you delete your account, we will delete
-        your personal data within <strong>30 days</strong>, except where retention is required by law.</p>
-      <p>Anonymised, aggregated usage analytics (which cannot identify you) may be retained indefinitely to help us
-        improve the app.</p>
-      <p>Local data (blocking schedules, screen time) is deleted when you uninstall the app or reset the app's data
-        through iOS Settings.</p>
-    </section>
-
-    <section id="s7">
-      <h2><span class="section-num">07</span> Your Rights</h2>
-      <p>Depending on your location, you may have the following rights regarding your personal data:</p>
-      <table class="data-table">
-        <thead>
-          <tr>
-            <th>Right</th>
-            <th>What It Means</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td>Access</td>
-            <td>Request a copy of the data we hold about you</td>
-          </tr>
-          <tr>
-            <td>Correction</td>
-            <td>Ask us to correct inaccurate data</td>
-          </tr>
-          <tr>
-            <td>Deletion</td>
-            <td>Request deletion of your account and personal data</td>
-          </tr>
-          <tr>
-            <td>Portability</td>
-            <td>Receive your data in a machine-readable format</td>
-          </tr>
-          <tr>
-            <td>Objection</td>
-            <td>Object to certain processing of your data</td>
-          </tr>
-          <tr>
-            <td>Withdrawal of Consent</td>
-            <td>Withdraw consent where processing is based on consent</td>
-          </tr>
-        </tbody>
-      </table>
-      <p>To exercise any of these rights, contact us at the email below. We will respond within 30 days.</p>
+      <p>Each service handles data under its own policy, linked above. "Europe" here means the European Economic Area, the
+        United Kingdom and Switzerland.</p>
     </section>
 
     <section id="s8">
-      <h2><span class="section-num">08</span> Children's Privacy</h2>
-      <p>AppBlocker is not directed at children under the age of 13. We do not knowingly collect personal information
-        from children under 13. If you believe a child has provided us with personal data, please contact us immediately
-        and we will delete that information.</p>
-      <p>If you are between 13 and 18, please review this policy with a parent or guardian before using the app.</p>
+      <h2><span class="section-num">08</span> Your choices</h2>
+      <ul>
+        <li><strong>Share usage data.</strong> In the app, open You &gt; Privacy. When it is off, PostHog, Firebase,
+          Crashlytics, AppsFlyer, TikTok and our Apple Ads check stop.</li>
+        <li><strong>Tracking.</strong> iOS asks once if Volgrit may track you across other companies' apps and websites. If
+          you say no, TikTok never starts and nobody gets your advertising identifier from Volgrit. AppsFlyer can still
+          count the install without it. You can change your answer in iOS Settings &gt; Privacy &amp; Security &gt;
+          Tracking.</li>
+        <li><strong>Consent form in Europe.</strong> In the European Economic Area, the United Kingdom and Switzerland,
+          Google's consent form asks what you agree to. Google Analytics, AppsFlyer and TikTok wait for your answer and stay
+          off if you say no. You can change it in the You tab under Privacy options.</li>
+        <li><strong>Permissions.</strong> Screen Time, camera, location and notifications can be taken back in iOS Settings
+          at any time. The parts of Volgrit that need them then stop working.</li>
+      </ul>
+      <p>Saying no to tracking, to the form or to usage data never locks a feature. Only the reward videos need Google's
+        consent step.</p>
     </section>
 
     <section id="s9">
-      <h2><span class="section-num">09</span> Changes to This Policy</h2>
-      <p>We may update this Privacy Policy from time to time to reflect changes in our practices or for legal,
-        operational, or regulatory reasons. When we make material changes, we will update the "Last Updated" date at the
-        top of this page and notify you through the app or via email.</p>
-      <p>Your continued use of AppBlocker after any changes constitutes your acceptance of the updated policy.</p>
+      <h2><span class="section-num">09</span> Storage, security and deletion</h2>
+      <p>Data travels encrypted (TLS). Accounts are stored encrypted at Supabase. What is on your device is protected by iOS.
+        No way of sending or storing data is 100% secure, and we cannot promise that it is.</p>
+      <p><strong>Delete Account</strong> in the You tab removes your account from our server, with its email, name and
+        password. If you also want the usage data and purchase records that belong to your account deleted, write to us. We
+        do it within <strong>30 days</strong>, except for what the law makes us keep. Deleting your account does not cancel a
+        subscription. You do that in your Apple Account settings.</p>
+      <p>Deleting the app removes what it stored on your device. Statistics that cannot be linked to a person may be kept to
+        improve the app.</p>
     </section>
 
     <section id="s10">
-      <h2><span class="section-num">10</span> Contact Us</h2>
-      <p>If you have any questions, concerns, or requests regarding this Privacy Policy or your personal data, please
-        reach out to us:</p>
+      <h2><span class="section-num">10</span> Your rights</h2>
+      <p>Depending on where you live, you can ask us for a copy of your data, have it corrected or deleted, get it in a
+        format a computer can read, object to a use of it, or take back a consent. Write to us and we answer within 30
+        days. If you use Volgrit without an account, we cannot tell which records are yours unless you help us find
+        them.</p>
+      <p>Some US states let you opt out of sharing personal data for targeted advertising. In Volgrit you do that by saying no
+        to tracking and by switching Share usage data off.</p>
+    </section>
+
+    <section id="s11">
+      <h2><span class="section-num">11</span> Children</h2>
+      <p>Volgrit is not directed at children under the age of 13, and we do not knowingly collect personal information from
+        them. If you believe a child has given us personal data, please contact us and we will delete it. If you are between
+        13 and 18, please read this policy with a parent or guardian before using the app.</p>
+    </section>
+
+    <section id="s12">
+      <h2><span class="section-num">12</span> Changes and contact</h2>
+      <p>If this policy changes, the new version is on this page with a new date at the top. If a change matters to you, we
+        also tell you in the app or by email.</p>
       <div class="contact-card">
         <p><strong>o9tech</strong></p>
         <p>Email: <a href="mailto:support@o9tech.com">support@o9tech.com</a></p>
         <p>Website: <a href="https://o9tech.com">o9tech.com</a></p>
-        <p>App: AppBlocker — Available on the Apple App Store</p>
+        <p>App: Volgrit, on the Apple App Store</p>
       </div>
     </section>
 
@@ -561,7 +563,7 @@
 
   <footer>
     <p>© 2026 o9tech. All rights reserved.</p>
-    <p style="margin-top:8px"><a href="terms-conditions.html">Terms & Conditions / Refund Policy</a></p>
+    <p style="margin-top:8px"><a href="./">Volgrit</a> · <a href="terms-conditions.html">Subscriptions and refunds</a></p>
   </footer>
 
 </body>
