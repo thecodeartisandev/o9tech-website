@@ -3,14 +3,14 @@
 //   node scripts/site/build.mjs --check  render, then fail on broken local links or em dashes
 import { readFileSync, writeFileSync, readdirSync, existsSync, mkdirSync } from 'node:fs';
 import { join, dirname } from 'node:path';
-import { site, projects, services, huePour, pigeonPost } from './data.mjs';
+import { site, projects, services, huePour, pigeonPost, luminpane } from './data.mjs';
 import { ROOT, badges } from './ui.mjs';
 import { createHash } from 'node:crypto';
 import { indexPage } from './page-index.mjs';
 import { casePage, servicePage, notFoundPage } from './page-inner.mjs';
 import { huePourPage, huePrivacyPage, policySource, policyMain } from './page-hue.mjs';
 import { pigeonPostPage, pigeonPrivacyPage, pigeonPolicySource } from './page-pigeon.mjs';
-import { luminpanePrivacyPage, luminpanePolicySource } from './page-luminpane.mjs';
+import { luminpanePage, luminpanePrivacyPage, luminpanePolicySource } from './page-luminpane.mjs';
 
 const here = dirname(new URL(import.meta.url).pathname);
 // Cloudflare Pages serves page.html at /page and redirects any URL ending in .html,
@@ -44,6 +44,7 @@ written.push(out('hue-pour.html', absolutize(huePourPage())));
 written.push(out('privacy/hue-pour.html', absolutize(huePrivacyPage())));
 written.push(out('pigeon-post.html', absolutize(pigeonPostPage())));
 written.push(out('privacy/pigeon-post.html', absolutize(pigeonPrivacyPage())));
+written.push(out('luminpane.html', absolutize(luminpanePage())));
 written.push(out('privacy/luminpane.html', absolutize(luminpanePrivacyPage())));
 
 // Standalone copies of the badges for decks, proposals and profiles
@@ -54,7 +55,7 @@ for (const [name, markup] of Object.entries(badges)) {
 
 // Sitemap, robots, redirects
 const today = new Date().toISOString().slice(0, 10);
-const urls = ['', 'hue-pour', 'privacy/hue-pour', 'pigeon-post', 'privacy/pigeon-post', 'privacy/luminpane', 'morning-wave/', 'morning-wave/privacy', 'morning-wave/terms', 'morning-wave/delete-account', 'bondtale/', 'skyburst/privacy', 'skyburst/terms', 'bondtale/privacy-policy', 'bondtale/terms-conditions', ...[...services, ...projects].map((x) => x.page.replace(/\.html$/, ''))];
+const urls = ['', 'hue-pour', 'privacy/hue-pour', 'pigeon-post', 'privacy/pigeon-post', 'luminpane', 'privacy/luminpane', 'morning-wave/', 'morning-wave/privacy', 'morning-wave/terms', 'morning-wave/delete-account', 'bondtale/', 'skyburst/privacy', 'skyburst/terms', 'bondtale/privacy-policy', 'bondtale/terms-conditions', ...[...services, ...projects].map((x) => x.page.replace(/\.html$/, ''))];
 // lastmod is the day a page's content last changed, not the build date. lastmod.json keeps a
 // hash of each page (without the cache-busting ?v= tags, which change with any style edit).
 const lastmodFile = join(here, 'lastmod.json');
@@ -86,6 +87,7 @@ ${services.map((x) => `- [${x.title}](${link(x.page)}): ${x.lead}`).join('\n')}
 
 - [Hue Pour](${site.url}/hue-pour): ${huePour.line}
 - [Pigeon Post](${site.url}/pigeon-post): ${pigeonPost.line}
+- [Luminpane](${site.url}/luminpane): ${luminpane.line}
 - [Bondtale](${site.url}/bondtale/): Interactive romance for iPhone. Chat with painted characters who remember you and shape the story with every message.
 - [Morning Wave](${site.url}/morning-wave/): A daily check-in for elderly parents. They tap one button each morning, and the family is alerted if it doesn't come. No location tracking.
 

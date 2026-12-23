@@ -277,8 +277,10 @@ export function footer() {
         <ul>
           <li><a href="/hue-pour">Hue Pour</a></li>
           <li><a href="/pigeon-post">Pigeon Post</a></li>
+          <li><a href="/luminpane">Luminpane</a></li>
           <li><a href="/privacy/hue-pour">Hue Pour privacy</a></li>
           <li><a href="/privacy/pigeon-post">Pigeon Post privacy</a></li>
+          <li><a href="/privacy/luminpane">Luminpane privacy</a></li>
         </ul>
       </div>
       <div>

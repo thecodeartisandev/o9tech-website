@@ -559,6 +559,25 @@ export const pigeonPost = {
   ],
 };
 
+// Luminpane, our stained glass puzzle game. Facts come from the game repo only.
+// Flip LUMINPANE_LIVE to true on launch day, then rebuild: the greyed "Coming soon"
+// badges become real links to the two store listings below.
+export const LUMINPANE_LIVE = false;
+export const luminpane = {
+  appStore: 'https://apps.apple.com/app/id6851017041',
+  googlePlay: 'https://play.google.com/store/apps/details?id=com.o9tech.luminpane',
+  icon: 'assets/img/luminpane/icon_512.png',
+  feature: 'assets/img/luminpane/feature_1024x500.png',
+  accent: '#7A3FC4',
+  line: 'Turn the tiles on a toy table, let the melted glass run, and light up a stained glass window.',
+  quietLine: 'No timer and no lives. Every color also has its own shape.',
+  points: [
+    { icon: 'layers', title: 'Turn tiles, glass flows', text: 'Tap a tile to turn it. When the path is whole, the glass runs from its pot to the window by itself.' },
+    { icon: 'spark', title: 'The last pane lights the room', text: 'A finished window throws its picture onto the table in colored light, then moves into your gallery.' },
+    { icon: 'calendar', title: '120 windows and a Daily', text: 'Eight collections, from a garden to the stars, and one new Daily window that is the same for everyone.' },
+  ],
+};
+
 // Services. metaTitle and metaDescription are written for search results (titles about 60
 // characters, descriptions under 160). faqs show on the service page. excludeTags drops
 // projects from "Related work" (native mobile should not list cross-platform apps).

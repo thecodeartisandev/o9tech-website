@@ -832,3 +832,16 @@ a.store-badge:hover { transform: translateY(-2px); }
 /* Pigeon Post privacy policy: brick links, dark enough to read on the light page */
 .page-pigeon-policy .policy a { color: #A44A28; }
 .page-pigeon-policy .policy a:hover { color: var(--text); }
+
+/* Luminpane product page: the Hue Pour layout with the game's colours.
+   Purple #7A3FC4 (accent), rose #F0678C, peach #FFB27D, cream #FFF3DC. */
+.luminpane-hero .hero-glow.g1 { background: radial-gradient(circle, rgba(139, 59, 180, .42), transparent 65%); }
+.luminpane-hero .hero-glow.g2 { background: radial-gradient(circle, rgba(240, 103, 140, .26), transparent 65%); }
+
+.luminpane-quiet {
+  display: inline-flex; align-items: center; gap: 12px; margin-top: clamp(28px, 4vw, 40px);
+  padding: 14px 18px; border-radius: var(--r-md); background: #FFF3DC; border: 1px solid #EBD5A8;
+  color: #3A1F86; font-size: 1rem; font-weight: 500;
+}
+.luminpane-quiet > span { flex: none; display: flex; }
+.luminpane-quiet svg { width: 20px; height: 20px; flex: none; color: #7A3FC4; }

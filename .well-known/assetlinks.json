@@ -54,5 +54,17 @@
         "88:FC:8C:6B:9A:AD:FD:D1:1C:C7:41:95:C8:61:20:82:0E:C5:16:3A:62:D5:CF:79:F2:0C:5D:BC:DD:CA:77:3C"
       ]
     }
+  },
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.o9tech.luminpane",
+      "sha256_cert_fingerprints": [
+        "B6:9B:F2:4B:F6:12:49:DC:69:2F:43:FD:90:3D:33:5E:E6:9D:47:A4:18:FB:5B:1C:8B:9E:BD:6B:DF:00:75:75"
+      ]
+    }
   }
 ]

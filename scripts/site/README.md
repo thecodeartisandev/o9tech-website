@@ -13,7 +13,7 @@ The `--check` flag fails the build on broken local links, missing images or anch
 
 - `data.mjs`: all copy and project data
 - `ui.mjs`: shared parts (head, nav, footer, device frames, badges, icons)
-- `page-index.mjs`, `page-inner.mjs`, `page-hue.mjs`, `page-pigeon.mjs`: page templates
+- `page-index.mjs`, `page-inner.mjs`, `page-hue.mjs`, `page-pigeon.mjs`, `page-luminpane.mjs`: page templates
 - `resize-images.mjs`: makes the small image copies used in `srcset`
 - `css/*.css`: styles, bundled in order into `assets/o9/css/site.css`
 - `assets/o9/js/site.js`: behaviour (hand-written, not generated)

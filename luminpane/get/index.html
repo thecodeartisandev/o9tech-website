@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Luminpane: Stained Glass Flow</title>
+<meta name="description" content="A quiet puzzle on a toy table. Turn the tiles, let the melted glass run, and light up a stained glass window.">
+<!-- Link preview in WhatsApp, Messages, Telegram, X. -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="o9tech">
+<meta property="og:url" content="https://o9tech.com/luminpane/get/">
+<meta property="og:title" content="Luminpane: Stained Glass Flow">
+<meta property="og:description" content="Turn the tiles, let the melted glass run, and light up a stained glass window. A new Daily window every day.">
+<meta property="og:image" content="https://o9tech.com/luminpane/get/preview.jpg">
+<meta property="og:image:width" content="1024">
+<meta property="og:image:height" content="500">
+<meta name="twitter:card" content="summary_large_image">
+<!-- Safari shows Apple's own banner with Open or Get. -->
+<meta name="apple-itunes-app" content="app-id=6851017041">
+<link rel="icon" href="icon.png">
+<script>
+  // The link the game shares, and the link for social bios and posts.
+  // Phones go straight to their own store; everything else sees the page
+  // below with both stores. When the game is installed, the phone opens it
+  // before this page loads (Universal Link on iOS, App Link on Android).
+  //
+  // Where an Android install came from, for Google Play's install referrer:
+  //   no ?src            a link without a tag (luminpane_share, share)
+  //   ?src=tiktok        a social link (tiktok, social), known values only
+  //   ?src=daily_share   the share button inside the game (daily_share, share)
+  // iPhone: the same names go to App Store Connect as the campaign (ct).
+  // Anything else in ?src is ignored and counts as the share button.
+  (function () {
+    var appStore = 'https://apps.apple.com/app/apple-store/id6851017041';
+    var sources = ['tiktok', 'instagram', 'youtube', 'x', 'whatsapp', 'website', 'daily_share'];
+    var found = /[?&]src=([^&#]*)/.exec(location.search);
+    var src = '';
+    try { src = found ? decodeURIComponent(found[1]).toLowerCase() : ''; } catch (e) {}
+    var known = sources.indexOf(src) !== -1;
+    // The game's own share button is a share, every other tag is a social link.
+    var medium = src === 'daily_share' ? 'share' : 'social';
+    var referrer = known
+      ? 'utm_source=' + src + '&utm_medium=' + medium
+      : 'utm_source=luminpane_share&utm_medium=share';
+    // App Store campaign link: App Store Connect shows the ct name under
+    // Analytics, Campaigns (after 5 downloads). The same names as Android.
+    var campaign = known ? src : 'luminpane_share';
+    var apple = appStore + '?pt=128746193&ct=' + encodeURIComponent(campaign) + '&mt=8';
+    var play = 'https://play.google.com/store/apps/details?id=com.o9tech.luminpane' +
+      '&referrer=' + encodeURIComponent(referrer);
+    var ua = navigator.userAgent || '';
+    // iPadOS reports a Mac user agent, so a Mac with touch is an iPad.
+    var ios = /iPhone|iPad|iPod/.test(ua) ||
+      (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+    var android = /Android/.test(ua);
+    if (ios) location.replace(apple);
+    else if (android) location.replace(play);
+    // The Google Play button on the desktop page carries the same referrer.
+    document.addEventListener('DOMContentLoaded', function () {
+      var button = document.querySelector('a[href*="play.google.com"]');
+      if (button) button.href = play;
+      var store = document.querySelector('a[href*="apps.apple.com"]');
+      if (store) store.href = apple;
+    });
+  })();
+</script>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center;
+    padding: 32px 16px; background: linear-gradient(#3a1f86, #8b3bb4 75%, #d9558f) fixed; color: #fff;
+    font-family: -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
+  }
+  main { width: 100%; max-width: 420px; text-align: center; }
+  img { width: 112px; height: 112px; border-radius: 26px; box-shadow: 0 8px 24px rgba(30, 10, 70, 0.35); }
+  h1 { margin: 20px 0 8px; font-size: 34px; }
+  p { margin: 0 0 28px; font-size: 17px; line-height: 1.5; }
+  a.store {
+    display: block; margin: 0 0 12px; padding: 15px 20px; border-radius: 999px;
+    background: #fff7e8; color: #3a1f86; font-size: 17px; font-weight: 700; text-decoration: none;
+  }
+  a.store:hover { background: #ffffff; }
+  small { display: block; margin-top: 20px; font-size: 14px; }
+  small a { color: inherit; }
+</style>
+</head>
+<body>
+  <main>
+    <img src="icon.png" alt="Luminpane app icon">
+    <h1>Luminpane</h1>
+    <p>A quiet puzzle on a toy table. Turn the tiles, let the melted glass run, and light up a stained glass window.</p>
+    <a class="store" href="https://apps.apple.com/app/id6851017041">Get it on the App Store</a>
+    <a class="store" href="https://play.google.com/store/apps/details?id=com.o9tech.luminpane&amp;referrer=utm_source%3Dluminpane_share%26utm_medium%3Dshare">Get it on Google Play</a>
+    <small>Made by <a href="https://o9tech.com/">o9tech</a></small>
+  </main>
+</body>
+</html>
