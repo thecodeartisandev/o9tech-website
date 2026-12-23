@@ -60,6 +60,21 @@
             "comment": "Pigeon Post share link"
           }
         ]
+      },
+      {
+        "appIDs": [
+          "AM8P283P5J.com.o9tech.luminpane"
+        ],
+        "components": [
+          {
+            "/": "/luminpane/get",
+            "comment": "Luminpane share link"
+          },
+          {
+            "/": "/luminpane/get/*",
+            "comment": "Luminpane share link"
+          }
+        ]
       }
     ]
   }
