@@ -10,6 +10,7 @@ import { indexPage } from './page-index.mjs';
 import { casePage, servicePage, notFoundPage } from './page-inner.mjs';
 import { huePourPage, huePrivacyPage, policySource, policyMain } from './page-hue.mjs';
 import { pigeonPostPage, pigeonPrivacyPage, pigeonPolicySource } from './page-pigeon.mjs';
+import { luminpanePrivacyPage, luminpanePolicySource } from './page-luminpane.mjs';
 
 const here = dirname(new URL(import.meta.url).pathname);
 // Cloudflare Pages serves page.html at /page and redirects any URL ending in .html,
@@ -43,6 +44,7 @@ written.push(out('hue-pour.html', absolutize(huePourPage())));
 written.push(out('privacy/hue-pour.html', absolutize(huePrivacyPage())));
 written.push(out('pigeon-post.html', absolutize(pigeonPostPage())));
 written.push(out('privacy/pigeon-post.html', absolutize(pigeonPrivacyPage())));
+written.push(out('privacy/luminpane.html', absolutize(luminpanePrivacyPage())));
 
 // Standalone copies of the badges for decks, proposals and profiles
 for (const [name, markup] of Object.entries(badges)) {
@@ -52,7 +54,7 @@ for (const [name, markup] of Object.entries(badges)) {
 
 // Sitemap, robots, redirects
 const today = new Date().toISOString().slice(0, 10);
-const urls = ['', 'hue-pour', 'privacy/hue-pour', 'pigeon-post', 'privacy/pigeon-post', 'morning-wave/', 'morning-wave/privacy', 'morning-wave/terms', 'morning-wave/delete-account', 'bondtale/', 'skyburst/privacy', 'skyburst/terms', 'bondtale/privacy-policy', 'bondtale/terms-conditions', ...[...services, ...projects].map((x) => x.page.replace(/\.html$/, ''))];
+const urls = ['', 'hue-pour', 'privacy/hue-pour', 'pigeon-post', 'privacy/pigeon-post', 'privacy/luminpane', 'morning-wave/', 'morning-wave/privacy', 'morning-wave/terms', 'morning-wave/delete-account', 'bondtale/', 'skyburst/privacy', 'skyburst/terms', 'bondtale/privacy-policy', 'bondtale/terms-conditions', ...[...services, ...projects].map((x) => x.page.replace(/\.html$/, ''))];
 // lastmod is the day a page's content last changed, not the build date. lastmod.json keeps a
 // hash of each page (without the cache-busting ?v= tags, which change with any style edit).
 const lastmodFile = join(here, 'lastmod.json');
@@ -145,12 +147,12 @@ if (process.argv.includes('--check')) {
     if (desc.length > 160 || !/[.!?]$/.test(desc)) { console.error(`  ${page}: description is ${desc.length} characters or stops mid-sentence`); problems++; }
     const text = html.replace(/<script[\s\S]*?<\/script>/g, '').replace(/<[^>]+>/g, ' ');
     if (text.includes('—')) { console.error(`  ${page}: contains an em dash`); problems++; }
-    if (/hue-pour|pigeon-post/.test(page) && text.includes('–')) { console.error(`  ${page}: contains an en dash`); problems++; }
+    if (/hue-pour|pigeon-post|luminpane/.test(page) && text.includes('–')) { console.error(`  ${page}: contains an en dash`); problems++; }
     if (/lorem|ipsum|Cras fermentum/i.test(text)) { console.error(`  ${page}: contains placeholder text`); problems++; }
   }
   // Each game policy must match its source file word for word
   const words = (h) => h.replace(/<[^>]+>/g, ' ').replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim();
-  for (const [name, page, source] of [['Hue Pour', 'privacy/hue-pour.html', policySource()], ['Pigeon Post', 'privacy/pigeon-post.html', pigeonPolicySource()]]) {
+  for (const [name, page, source] of [['Hue Pour', 'privacy/hue-pour.html', policySource()], ['Pigeon Post', 'privacy/pigeon-post.html', pigeonPolicySource()], ['Luminpane', 'privacy/luminpane.html', luminpanePolicySource()]]) {
     const live = readFileSync(join(ROOT, page), 'utf8').match(/<article class="policy">([\s\S]*?)<\/article>/)[1];
     if (words(live) !== words(policyMain(source))) { console.error(`  ${page}: policy text differs from the source`); problems++; }
     else console.log(`${name} policy text matches the source word for word.`);
