@@ -7,31 +7,39 @@ import { ROOT, esc, img, icons, head, nav, footer, ld } from './ui.mjs';
 // The pages show WebP copies of the store art; the PNG stays for link previews (og:image).
 export const webp = (rel) => rel.replace(/\.png$/, '.webp');
 
+// `live` is true or false for both stores, or one switch per store: { appStore, googlePlay }.
+const liveIn = (live, store) => (typeof live === 'object' ? live[store] : live);
+
 // MobileApplication JSON-LD for a game page. Store links and the free price only appear
 // once the game is live, because before launch neither is true yet.
-export const gameJsonld = (game, live, { name, path, description }) => ld({
-  '@context': 'https://schema.org',
-  '@type': 'MobileApplication',
-  '@id': `${site.url}/${path}#app`,
-  name, description, url: `${site.url}/${path}`,
-  image: `${site.url}/${game.feature}`,
-  applicationCategory: 'GameApplication',
-  operatingSystem: 'iOS, Android',
-  publisher: { '@id': `${site.url}/#organization` },
-  ...(live ? { sameAs: [game.appStore, game.googlePlay], offers: { '@type': 'Offer', price: 0, priceCurrency: 'USD' } } : {}),
-});
+export const gameJsonld = (game, live, { name, path, description }) => {
+  const links = ['appStore', 'googlePlay'].filter((store) => liveIn(live, store)).map((store) => game[store]);
+  return ld({
+    '@context': 'https://schema.org',
+    '@type': 'MobileApplication',
+    '@id': `${site.url}/${path}#app`,
+    name, description, url: `${site.url}/${path}`,
+    image: `${site.url}/${game.feature}`,
+    applicationCategory: 'GameApplication',
+    operatingSystem: 'iOS, Android',
+    publisher: { '@id': `${site.url}/#organization` },
+    ...(links.length ? { sameAs: links, offers: { '@type': 'Offer', price: 0, priceCurrency: 'USD' } } : {}),
+  });
+};
 
 // Official store badges, used unmodified. Greyed out with no link until launch.
 // Shared by every game page; the badge files live in the Hue Pour folder.
 export function storeBadges(game = huePour, live = HUE_POUR_LIVE) {
   const badges = [
-    { href: game.appStore, store: 'App Store', html: '<img src="assets/img/hue-pour/app-store-badge.svg" width="144" height="48" alt="Download on the App Store">' },
-    { href: game.googlePlay, store: 'Google Play', html: '<img src="assets/img/hue-pour/google-play-badge.png" width="145" height="56" alt="Get it on Google Play">' },
+    { key: 'appStore', store: 'App Store', html: '<img src="assets/img/hue-pour/app-store-badge.svg" width="144" height="48" alt="Download on the App Store">' },
+    { key: 'googlePlay', store: 'Google Play', html: '<img src="assets/img/hue-pour/google-play-badge.png" width="145" height="56" alt="Get it on Google Play">' },
   ];
-  if (live) {
-    return `<div class="store-badges">${badges.map((b) => `<a class="store-badge" href="${b.href}" target="_blank" rel="noopener">${b.html}</a>`).join('')}</div>`;
-  }
-  return `<div class="store-badges is-soon">${badges.map((b) => `<span class="store-badge" aria-label="${b.store}, coming soon">${b.html}<span class="soon-label" aria-hidden="true">Coming soon</span></span>`).join('')}</div>`;
+  const open = badges.filter((b) => liveIn(live, b.key)).map((b) => `<a class="store-badge" href="${game[b.key]}" target="_blank" rel="noopener">${b.html}</a>`).join('');
+  const later = badges.filter((b) => !liveIn(live, b.key)).map((b) => `<span class="store-badge" aria-label="${b.store}, coming soon">${b.html}<span class="soon-label" aria-hidden="true">Coming soon</span></span>`).join('');
+  if (!later) return `<div class="store-badges">${open}</div>`;
+  const greyed = `<div class="store-badges is-soon">${later}</div>`;
+  // One store open, one to come: the label under the greyed badge must not push the other one down.
+  return open ? `<div class="store-badges" style="align-items:flex-start">${open}${greyed}</div>` : greyed;
 }
 
 export function huePourPage() {

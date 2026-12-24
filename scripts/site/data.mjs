@@ -560,9 +560,10 @@ export const pigeonPost = {
 };
 
 // Luminpane, our stained glass puzzle game. Facts come from the game repo only.
-// Flip LUMINPANE_LIVE to true on launch day, then rebuild: the greyed "Coming soon"
-// badges become real links to the two store listings below.
-export const LUMINPANE_LIVE = true;
+// One switch per store. Set it to true when that store's page is public, then rebuild:
+// its greyed "Coming soon" badge becomes a real link. When Google Play opens, also set
+// androidLive to true in luminpane/get/index.html, the page behind a shared result.
+export const LUMINPANE_LIVE = { appStore: true, googlePlay: false };
 export const luminpane = {
   appStore: 'https://apps.apple.com/app/id6851017041',
   googlePlay: 'https://play.google.com/store/apps/details?id=com.o9tech.luminpane',
