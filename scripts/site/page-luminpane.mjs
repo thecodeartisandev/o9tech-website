@@ -3,6 +3,12 @@ import { site, luminpane, LUMINPANE_LIVE } from './data.mjs';
 import { esc, img, icons, head, nav, footer } from './ui.mjs';
 import { storeBadges, policySource, policyMain, webp, gameJsonld } from './page-hue.mjs';
 
+const { appStore, googlePlay } = LUMINPANE_LIVE;
+const storeNote = appStore && googlePlay ? 'Free on iPhone and Android.'
+  : appStore ? 'Free on iPhone. Coming soon to Google Play.'
+  : googlePlay ? 'Free on Android. Coming soon to the App Store.'
+  : 'Coming soon to the App Store and Google Play. Free to play.';
+
 export const luminpanePolicySource = () => policySource('luminpane-privacy.html');
 
 export function luminpanePage() {
@@ -24,7 +30,7 @@ ${nav()}
       <div class="hue-title">${img(webp(luminpane.icon), 'Luminpane app icon', { lazy: false, sizes: '92px' })}<h1 id="luminpane-title" class="h-display">Luminpane</h1></div>
       <p class="lead">${esc(luminpane.line)}</p>
       ${storeBadges(luminpane, LUMINPANE_LIVE)}
-      ${LUMINPANE_LIVE ? '<p class="hue-note">Free on iPhone and Android.</p>' : '<p class="hue-note">Coming soon to the App Store and Google Play. Free to play.</p>'}
+      <p class="hue-note">${storeNote}</p>
     </div>
     <figure class="hue-art">${img(webp(luminpane.feature), 'Luminpane: a finished sunflower window throws its colors onto a toy table with glass pipes and a pot', { priority: true })}</figure>
   </div>

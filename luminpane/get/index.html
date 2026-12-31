@@ -31,6 +31,9 @@
   // iPhone: the same names go to App Store Connect as the campaign (ct).
   // Anything else in ?src is ignored and counts as the share button.
   (function () {
+    // False until the Google Play page is public. Until then Android visitors stay on this
+    // page and read "Coming soon to Google Play", instead of an error page in the store.
+    var androidLive = false;
     var appStore = 'https://apps.apple.com/app/apple-store/id6851017041';
     var sources = ['tiktok', 'instagram', 'youtube', 'x', 'whatsapp', 'website', 'daily_share'];
     var found = /[?&]src=([^&#]*)/.exec(location.search);
@@ -54,11 +57,16 @@
       (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
     var android = /Android/.test(ua);
     if (ios) location.replace(apple);
-    else if (android) location.replace(play);
+    else if (android && androidLive) location.replace(play);
     // The Google Play button on the desktop page carries the same referrer.
     document.addEventListener('DOMContentLoaded', function () {
       var button = document.querySelector('a[href*="play.google.com"]');
-      if (button) button.href = play;
+      if (button && androidLive) button.href = play;
+      else if (button) {
+        button.removeAttribute('href');
+        button.className = 'store soon';
+        button.textContent = 'Coming soon to Google Play';
+      }
       var store = document.querySelector('a[href*="apps.apple.com"]');
       if (store) store.href = apple;
     });
@@ -80,6 +88,7 @@
     background: #fff7e8; color: #3a1f86; font-size: 17px; font-weight: 700; text-decoration: none;
   }
   a.store:hover { background: #ffffff; }
+  a.soon, a.soon:hover { background: none; color: #fff; border: 1px solid rgba(255, 255, 255, 0.6); font-weight: 400; }
   small { display: block; margin-top: 20px; font-size: 14px; }
   small a { color: inherit; }
 </style>
